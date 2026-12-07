@@ -19,7 +19,7 @@ import { ProjectArt } from './ProjectArt'
 import { ExternalLink, GithubIcon, LinkedinIcon, Reveal, Section, Starburst } from './ui'
 
 /** Small outlined tick box used in lists. */
-function Tick({ className = 'bg-white' }: { className?: string }) {
+function Tick({ className = 'bg-paper' }: { className?: string }) {
   return (
     <span className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-2 border-ink ${className}`}>
       <Check size={14} strokeWidth={3.5} />
@@ -64,7 +64,7 @@ export function About() {
         </Reveal>
 
         <Reveal className="nb-card bg-blue p-7 lg:col-span-5" delay={180}>
-          <span className="grid size-12 place-items-center rounded-lg border-3 border-ink bg-white">
+          <span className="grid size-12 place-items-center rounded-lg border-3 border-ink bg-paper">
             <GraduationCap size={24} strokeWidth={2.25} />
           </span>
           <h3 className="mt-5 text-2xl leading-tight font-extrabold">{about.education.degree}</h3>
@@ -99,7 +99,7 @@ function JobCard({ job, index }: { job: Job; index: number }) {
           className={`flex flex-wrap items-center justify-between gap-4 border-b-3 border-ink px-6 py-5 sm:px-8 ${jobColors[index % jobColors.length]}`}
         >
           <div className="flex items-center gap-4">
-            <span className="grid size-14 shrink-0 place-items-center rounded-xl border-3 border-ink bg-white font-display text-lg font-extrabold">
+            <span className="grid size-14 shrink-0 place-items-center rounded-xl border-3 border-ink bg-paper font-display text-lg font-extrabold">
               {initials(job.company)}
             </span>
             <div>
@@ -109,7 +109,7 @@ function JobCard({ job, index }: { job: Job; index: number }) {
               </p>
             </div>
           </div>
-          <span className="rounded-lg border-3 border-ink bg-ink px-3 py-1.5 font-mono text-xs font-bold whitespace-nowrap text-cream uppercase">
+          <span className="rounded-lg border-3 border-ink bg-night px-3 py-1.5 font-mono text-xs font-bold whitespace-nowrap text-day uppercase">
             {job.period}
           </span>
         </div>
@@ -187,7 +187,7 @@ export function Skills() {
             className={`nb-card overflow-hidden ${i === stack.length - 1 ? 'sm:col-span-2' : ''}`}
           >
             <div className={`flex items-center gap-3 border-b-3 border-ink px-5 py-3.5 ${skillColors[i % skillColors.length]}`}>
-              <span className="grid size-9 place-items-center rounded-lg border-2 border-ink bg-white">
+              <span className="grid size-9 place-items-center rounded-lg border-2 border-ink bg-paper">
                 {skillIcons[group.label]}
               </span>
               <h3 className="text-xl font-extrabold">{group.label}</h3>
@@ -217,7 +217,7 @@ export function Projects() {
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="text-2xl leading-tight font-extrabold">{p.title}</h3>
-                  <span className="chip shrink-0 bg-cream whitespace-nowrap">{p.date}</span>
+                  <span className="chip shrink-0 bg-page whitespace-nowrap">{p.date}</span>
                 </div>
                 <p className="mt-3 leading-relaxed text-soft">{p.blurb}</p>
                 <ul className="mt-5 space-y-2.5">
@@ -236,7 +236,7 @@ export function Projects() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-7">
-                  <ExternalLink href={p.link.href} className="nb-btn w-full bg-ink text-cream">
+                  <ExternalLink href={p.link.href} className="nb-btn w-full bg-night text-day">
                     {p.link.label === 'Source' && <GithubIcon className="size-5" />}
                     {p.link.label}
                     <ArrowUpRight size={20} strokeWidth={2.75} />
@@ -282,12 +282,12 @@ export function Contact() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a href={`mailto:${profile.email}`} className="nb-btn bg-ink text-cream sm:text-lg">
+            <a href={`mailto:${profile.email}`} className="nb-btn bg-night text-day sm:text-lg">
               <Mail size={20} strokeWidth={2.5} />
               <span className="sm:hidden">Email me</span>
               <span className="hidden sm:inline">{profile.email}</span>
             </a>
-            <button type="button" onClick={copyEmail} className="nb-btn bg-white">
+            <button type="button" onClick={copyEmail} className="nb-btn bg-paper">
               {copied ? <Check size={20} strokeWidth={3} /> : <Copy size={20} strokeWidth={2.5} />}
               <span aria-live="polite">{copied ? 'Copied!' : 'Copy email'}</span>
             </button>
@@ -300,7 +300,7 @@ export function Contact() {
               </ExternalLink>
             </li>
             <li>
-              <ExternalLink href={profile.github} className="nb-btn bg-white px-3.5 py-2 text-sm">
+              <ExternalLink href={profile.github} className="nb-btn bg-paper px-3.5 py-2 text-sm">
                 <GithubIcon className="size-4" /> GitHub
               </ExternalLink>
             </li>
@@ -330,7 +330,7 @@ const year = new Date().getFullYear()
 
 export function Footer() {
   return (
-    <footer className="border-t-3 border-ink bg-ink text-cream">
+    <footer className="border-t-3 border-ink bg-night text-day">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 font-mono text-sm sm:px-8">
         <p>
           © {year} {profile.name}

@@ -113,7 +113,7 @@ export function Starburst({
       <svg viewBox="0 0 100 100" className={`absolute inset-0 size-full ${spin ? 'spin-slow' : ''}`}>
         <polygon points={points} fill={fill} stroke="var(--color-ink)" strokeWidth="2.5" strokeLinejoin="round" />
       </svg>
-      <span className="relative text-center font-display leading-none font-extrabold">{children}</span>
+      <span className="relative text-center font-display leading-none font-extrabold text-night">{children}</span>
     </div>
   )
 }

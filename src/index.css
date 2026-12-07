@@ -9,9 +9,14 @@
   --font-display: 'Bricolage Grotesque Variable', 'Space Grotesk Variable', ui-sans-serif, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
 
-  --color-cream: #fff6e5;
+  /* Theme-aware: page, card surface, text and outlines. Overridden for dark below. */
+  --color-page: #fff6e5;
+  --color-paper: #ffffff;
   --color-ink: #121212;
   --color-soft: #3d3a35;
+  /* Fixed: the same in both themes. */
+  --color-night: #121212;
+  --color-day: #fff6e5;
   --color-yellow: #ffd43b;
   --color-pink: #ff8ac4;
   --color-blue: #7aa9ff;
@@ -21,10 +26,25 @@
 }
 
 html {
+  --grid-line: rgb(18 18 18 / 0.07);
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
-  background: var(--color-cream);
+  background: var(--color-page);
   color-scheme: light;
+}
+
+/* Dark brutalist: near-black page, charcoal cards, cream outlines and shadows, same bright blocks. */
+html[data-theme='dark'] {
+  --color-page: #111113;
+  --color-paper: #1d1d22;
+  --color-ink: #f4efe6;
+  --color-soft: #c4bdb1;
+  --color-yellow: #ffd83d;
+  --color-pink: #ff7dbd;
+  --color-blue: #73a2ff;
+  --color-green: #4fe3a0;
+  --grid-line: rgb(255 255 255 / 0.06);
+  color-scheme: dark;
 }
 
 /* The tilted marquee bands poke past the viewport edge; clip them without making a scroll container. */
@@ -39,7 +59,7 @@ body {
 
 ::selection {
   background: var(--color-yellow);
-  color: var(--color-ink);
+  color: var(--color-night);
 }
 
 :focus-visible {
@@ -61,11 +81,12 @@ body {
 }
 
 @layer components {
-  /* White box, thick outline, hard shadow. */
+  /* Card surface, thick outline, hard shadow. */
   .nb-card {
     border: 3px solid var(--color-ink);
     border-radius: 12px;
-    background: #fff;
+    background: var(--color-paper);
+    color: var(--color-ink);
     box-shadow: 6px 6px 0 var(--color-ink);
   }
 
@@ -90,7 +111,8 @@ body {
     align-items: center;
     border: 2px solid var(--color-ink);
     border-radius: 8px;
-    background: #fff;
+    background: var(--color-paper);
+    color: var(--color-ink);
     padding: 0.2rem 0.6rem;
     font-family: var(--font-mono);
     font-size: 0.78rem;
@@ -104,7 +126,7 @@ body {
     gap: 0.5rem;
     border: 3px solid var(--color-ink);
     border-radius: 8px;
-    background: var(--color-ink);
+    background: var(--color-night);
     color: var(--color-yellow);
     padding: 0.3rem 0.75rem;
     font-family: var(--font-mono);
@@ -117,11 +139,26 @@ body {
   /* Highlighter block behind a phrase; survives line wraps. */
   .marker {
     background: var(--color-yellow);
+    color: var(--color-night);
     padding: 0 0.12em;
     border-radius: 6px;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
+}
+
+/* Bright blocks always carry dark text, and card-coloured boxes always carry the theme's text colour,
+   whatever they sit inside. Unlayered on purpose, so it wins over inherited colour. */
+.bg-yellow,
+.bg-pink,
+.bg-blue,
+.bg-green,
+.bg-orange,
+.bg-lilac {
+  color: var(--color-night);
+}
+.bg-paper {
+  color: var(--color-ink);
 }
 
 /* Buttons lift on hover and press flat on click. Hover only where it really exists, so iPad taps don't stick. */
@@ -138,8 +175,8 @@ body {
 
 .grid-paper {
   background-image:
-    linear-gradient(rgb(18 18 18 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(18 18 18 / 0.07) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: linear-gradient(180deg, #000 55%, transparent);
 }

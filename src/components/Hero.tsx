@@ -15,7 +15,7 @@ export function Hero() {
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-7">
             <p className="inline-flex -rotate-2 items-center gap-2 rounded-lg border-3 border-ink bg-green px-3 py-1.5 font-mono text-xs font-bold tracking-wide uppercase shadow-[3px_3px_0_var(--color-ink)]">
-              <span className="blink size-2.5 rounded-full bg-ink" />
+              <span className="blink size-2.5 rounded-full bg-night" />
               {profile.status} · {profile.location}
             </p>
 
@@ -26,17 +26,17 @@ export function Hero() {
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-soft">{profile.summary}</p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a href="#projects" className="nb-btn bg-ink text-cream">
+              <a href="#projects" className="nb-btn bg-night text-day">
                 See my work <ArrowDownRight size={20} strokeWidth={2.75} />
               </a>
-              <a href={profile.resume} download className="nb-btn bg-white">
+              <a href={profile.resume} download className="nb-btn bg-paper">
                 <Download size={20} strokeWidth={2.75} /> Download resume
               </a>
             </div>
 
             <ul className="mt-8 flex items-center gap-3" aria-label="Find me online">
               {[
-                { href: profile.github, label: 'GitHub', icon: <GithubIcon className="size-5" />, bg: 'bg-white' },
+                { href: profile.github, label: 'GitHub', icon: <GithubIcon className="size-5" />, bg: 'bg-paper' },
                 { href: profile.linkedin, label: 'LinkedIn', icon: <LinkedinIcon className="size-5" />, bg: 'bg-blue' },
                 { href: `mailto:${profile.email}`, label: 'Email', icon: <Mail size={20} strokeWidth={2.5} />, bg: 'bg-yellow' },
               ].map((s) => (
@@ -128,7 +128,7 @@ export function Marquee() {
           ))}
         </div>
       </div>
-      <div className="relative mx-[-5%] -rotate-2 overflow-hidden border-y-3 border-ink bg-ink py-3.5">
+      <div className="relative mx-[-5%] -rotate-2 overflow-hidden border-y-3 border-ink bg-night py-3.5">
         <div className="marquee flex w-max">
           {[...tech, ...tech].map((t, i) => (
             <span
