@@ -2,6 +2,9 @@
 
 Personal portfolio site. React, Vite and Tailwind CSS.
 
+Live at **https://itsamittomar.github.io/portfolio/**. Every push to `main` rebuilds and
+redeploys it through GitHub Pages (`.github/workflows/deploy.yml`).
+
 ```bash
 npm install
 npm run dev      # local dev server
