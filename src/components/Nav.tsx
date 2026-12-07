@@ -4,7 +4,7 @@ import { profile } from '../data'
 
 const links = [
   { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'experience', label: 'Work' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
@@ -30,25 +30,24 @@ export function Nav() {
   }, [])
 
   return (
-    <header className="fixed inset-x-0 top-4 z-30 px-4">
-      <nav
-        aria-label="Main"
-        className="mx-auto flex max-w-3xl items-center justify-between gap-2 rounded-full border border-white/10 bg-bg/70 p-1.5 pl-2 shadow-lg shadow-black/30 backdrop-blur-xl"
-      >
-        <a href="#top" className="flex items-center gap-2.5" aria-label="Back to top">
-          <span className="grid size-9 place-items-center rounded-full bg-linear-to-br from-violet-500 via-indigo-500 to-cyan-400 font-display text-sm font-bold text-white">
+    <header className="sticky top-0 z-30 border-b-3 border-ink bg-cream">
+      <nav aria-label="Main" className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
+        <a href="#top" className="flex items-center gap-3" aria-label="Back to top">
+          <span className="grid size-10 place-items-center rounded-lg border-3 border-ink bg-ink font-display text-base font-extrabold text-yellow shadow-[3px_3px_0_var(--color-pink)]">
             AT
           </span>
-          <span className="hidden font-display font-semibold sm:inline md:hidden lg:inline">Amit Tomar</span>
+          <span className="hidden font-display text-xl font-extrabold tracking-tight sm:inline">
+            Amit<span className="text-pink [-webkit-text-stroke:1.5px_var(--color-ink)]">.</span>
+          </span>
         </a>
 
-        <ul className="hidden items-center md:flex">
+        <ul className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
-                className={`rounded-full px-3.5 py-2 text-sm transition-colors ${
-                  active === l.id ? 'bg-white/10 text-fg' : 'text-muted hover:text-fg'
+                className={`rounded-lg border-2 px-3 py-1.5 font-mono text-sm font-bold uppercase transition-colors ${
+                  active === l.id ? 'border-ink bg-yellow' : 'border-transparent hover:border-ink hover:bg-white'
                 }`}
               >
                 {l.label}
@@ -57,39 +56,31 @@ export function Nav() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-1.5">
-          <a
-            href={profile.resume}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-bg transition-opacity hover:opacity-85"
-          >
+        <div className="flex items-center gap-2">
+          <a href={profile.resume} target="_blank" rel="noreferrer" className="nb-btn bg-pink px-4 py-2 text-sm">
             Resume
           </a>
           <button
             type="button"
-            className="grid size-9 place-items-center rounded-full text-muted hover:bg-white/10 hover:text-fg md:hidden"
+            className="nb-btn size-11 bg-white p-0 md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            {open ? <X size={20} strokeWidth={2.75} /> : <Menu size={20} strokeWidth={2.75} />}
           </button>
         </div>
       </nav>
 
       {open && (
-        <ul
-          id="mobile-menu"
-          className="mx-auto mt-2 max-w-3xl rounded-3xl border border-white/10 bg-bg/90 p-2 backdrop-blur-xl md:hidden"
-        >
+        <ul id="mobile-menu" className="border-t-3 border-ink bg-yellow px-5 py-3 md:hidden">
           {links.map((l) => (
-            <li key={l.id}>
+            <li key={l.id} className="border-b-2 border-ink/15 last:border-0">
               <a
                 href={`#${l.id}`}
                 onClick={() => setOpen(false)}
-                className="block rounded-2xl px-4 py-3 text-lg hover:bg-white/5"
+                className="block py-3 font-display text-2xl font-extrabold"
               >
                 {l.label}
               </a>

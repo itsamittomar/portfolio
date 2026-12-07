@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode, type SVGProps } from 'react'
 
-/** Fades children in the first time they scroll into view. */
+/** Slides children up the first time they scroll into view. */
 export function Reveal({
   children,
   className = '',
@@ -41,28 +41,32 @@ export function Reveal({
 
 export function Section({
   id,
+  index,
   eyebrow,
   title,
   intro,
   children,
 }: {
   id: string
+  index: string
   eyebrow: string
   title: ReactNode
   intro?: string
   children: ReactNode
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="py-20 sm:py-28">
+    <section id={id} aria-labelledby={`${id}-title`} className="py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="grad-text text-sm font-semibold tracking-[0.18em] uppercase">{eyebrow}</p>
-          <h2 id={`${id}-title`} className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+        <Reveal className="max-w-3xl">
+          <p className="label">
+            <span className="text-white/60">[{index}]</span> {eyebrow}
+          </p>
+          <h2 id={`${id}-title`} className="mt-5 text-4xl leading-[1.02] font-extrabold tracking-tight sm:text-6xl">
             {title}
           </h2>
-          {intro && <p className="mt-4 text-lg text-muted">{intro}</p>}
+          {intro && <p className="mt-5 max-w-2xl text-lg text-soft">{intro}</p>}
         </Reveal>
-        <div className="mt-12 sm:mt-16">{children}</div>
+        <div className="mt-12 sm:mt-14">{children}</div>
       </div>
     </section>
   )
@@ -83,6 +87,34 @@ export function ExternalLink({
     <a href={href} target="_blank" rel="noreferrer" className={className} aria-label={label}>
       {children}
     </a>
+  )
+}
+
+/** Spiky round sticker with a short label in the middle. Decorative; position it with `absolute` in className. */
+export function Starburst({
+  children,
+  className = '',
+  fill = 'var(--color-pink)',
+  spin = false,
+}: {
+  children: ReactNode
+  className?: string
+  fill?: string
+  spin?: boolean
+}) {
+  const points = Array.from({ length: 32 }, (_, i) => {
+    const angle = (i * Math.PI) / 16
+    const r = i % 2 === 0 ? 49 : 41
+    return `${50 + r * Math.cos(angle)},${50 + r * Math.sin(angle)}`
+  }).join(' ')
+
+  return (
+    <div aria-hidden="true" className={`grid place-items-center ${className}`}>
+      <svg viewBox="0 0 100 100" className={`absolute inset-0 size-full ${spin ? 'spin-slow' : ''}`}>
+        <polygon points={points} fill={fill} stroke="var(--color-ink)" strokeWidth="2.5" strokeLinejoin="round" />
+      </svg>
+      <span className="relative text-center font-display leading-none font-extrabold">{children}</span>
+    </div>
   )
 }
 
