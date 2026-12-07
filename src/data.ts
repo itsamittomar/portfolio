@@ -16,10 +16,10 @@ export const profile = {
 }
 
 export const metrics = [
-  { key: 'ws.concurrent_users', value: '50K+', note: 'WebSocket messaging at Heymarket' },
-  { key: 'webhooks.events_per_day', value: '100K+', note: 'Webhook processing pipeline' },
-  { key: 'api.response_time', value: '−30%', note: 'After optimising Go services' },
-  { key: 'career.years', value: '5+', note: 'Across three companies' },
+  { value: '50K+', label: 'Concurrent WebSocket users' },
+  { value: '100K+', label: 'Webhook events a day' },
+  { value: '30%', label: 'Faster API responses' },
+  { value: '5+', label: 'Years, three companies' },
 ]
 
 export const about = {
@@ -100,11 +100,11 @@ export const jobs: Job[] = [
 ]
 
 export const stack = [
-  { dir: 'languages', items: ['Go', 'Node.js', 'TypeScript', 'Python', 'JavaScript'] },
-  { dir: 'data', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis'] },
-  { dir: 'cloud', items: ['AWS', 'Kubernetes', 'Docker', 'CI/CD', 'Datadog', 'New Relic'] },
-  { dir: 'messaging', items: ['Kafka', 'WebSocket', 'REST APIs', 'Webhooks', 'Microservices'] },
-  { dir: 'ai', items: ['AI agents', 'RAG', 'LangChain', 'DeepEval', 'MCP', 'Vector databases', 'Claude Code', 'Codex'] },
+  { label: 'Languages', items: ['Go', 'Node.js', 'TypeScript', 'Python', 'JavaScript'] },
+  { label: 'Databases', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis'] },
+  { label: 'Cloud and DevOps', items: ['AWS', 'Kubernetes', 'Docker', 'CI/CD', 'Datadog', 'New Relic'] },
+  { label: 'Messaging and APIs', items: ['Kafka', 'WebSocket', 'REST APIs', 'Webhooks', 'Microservices'] },
+  { label: 'AI and GenAI', items: ['AI agents', 'RAG', 'LangChain', 'DeepEval', 'MCP', 'Vector databases', 'Claude Code', 'Codex'] },
 ]
 
 export const projects = [

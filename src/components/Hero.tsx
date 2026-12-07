@@ -1,79 +1,103 @@
-import { jobs, metrics, profile } from '../data'
+import { ArrowRight, Download, Mail } from 'lucide-react'
+import { jobs, metrics, profile, stack } from '../data'
+import { ExternalLink, GithubIcon, LinkedinIcon, Reveal } from './ui'
 
 export function Hero() {
+  const current = jobs[0]
+
   return (
-    <section id="top" className="mx-auto max-w-6xl px-5 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28">
-      <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-panel px-3.5 py-1.5 font-mono text-xs text-dim">
-        <span className="live-dot size-2 rounded-full bg-signal" aria-hidden="true" />
-        {profile.status} · {profile.location}
-      </p>
-
-      <h1 className="mt-7 text-5xl leading-[1.02] font-bold tracking-tight sm:text-7xl lg:text-8xl">
-        Amit Singh <span className="text-signal">Tomar</span>
-      </h1>
-
-      <p className="mt-6 max-w-2xl text-xl leading-snug font-medium sm:text-2xl">{profile.tagline}</p>
-      <p className="mt-4 max-w-2xl text-base leading-relaxed text-dim sm:text-lg">{profile.summary}</p>
-
-      <div className="mt-9 flex flex-wrap gap-3 font-mono text-sm">
-        <a
-          href="#projects"
-          className="rounded bg-signal px-5 py-3 font-semibold text-ink transition-transform hover:-translate-y-0.5"
-        >
-          View projects
-        </a>
-        <a
-          href="#contact"
-          className="rounded border border-line px-5 py-3 transition-colors hover:border-signal hover:text-signal"
-        >
-          Get in touch
-        </a>
-      </div>
-
-      <dl className="mt-14 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {metrics.map((m) => (
-          <div key={m.key} className="flex flex-col rounded-lg border border-line bg-panel p-4 sm:p-5">
-            <dt>
-              <span className="block font-mono text-[11px] break-all text-signal sm:text-xs">{m.key}</span>
-              <span className="mt-1 block text-sm text-dim">{m.note}</span>
-            </dt>
-            <dd className="order-first mb-3 font-mono text-3xl font-semibold tracking-tight sm:text-4xl">{m.value}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="mt-3 overflow-hidden rounded-lg border border-line bg-panel">
-        <div className="flex items-center gap-1.5 border-b border-line px-4 py-2.5" aria-hidden="true">
-          <span className="size-2.5 rounded-full bg-line" />
-          <span className="size-2.5 rounded-full bg-line" />
-          <span className="size-2.5 rounded-full bg-line" />
-          <span className="ml-3 font-mono text-xs text-faint">career.log</span>
-        </div>
-        <div className="overflow-x-auto p-4 font-mono text-sm leading-7 sm:p-5">
-          <p className="print whitespace-nowrap text-dim">
-            <span className="text-signal">$</span> git log --career --oneline
+    <section id="top" className="mx-auto max-w-6xl px-5 pt-32 pb-14 sm:px-8 sm:pt-40 lg:pt-44">
+      <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+        <Reveal>
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-sm text-muted">
+            <span className="relative flex size-2">
+              <span className="ping absolute inline-flex size-full rounded-full bg-emerald-400" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+            </span>
+            {profile.status} · {profile.location}
           </p>
-          <ol>
-            {jobs.map((j, i) => (
-              <li
-                key={j.company}
-                className="print grid grid-cols-[1.2rem_5.5rem_1fr] whitespace-nowrap sm:grid-cols-[1.2rem_6rem_14rem_1fr]"
-                style={{ animationDelay: `${0.35 + i * 0.25}s` }}
-              >
-                <span className="text-amber" aria-hidden="true">
-                  *
-                </span>
-                <span className="text-faint">{j.short}</span>
-                <span>{j.company}</span>
-                <span className="col-start-3 text-dim sm:col-start-auto">{j.role}</span>
+
+          <p className="mt-7 text-lg text-muted">
+            Hi, I'm <span className="font-medium text-fg">{profile.name}</span>
+          </p>
+          <h1 className="mt-2 text-5xl leading-[1.02] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+            I build backends that <span className="grad-text">scale</span>.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{profile.summary}</p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <a href="#projects" className="btn-primary">
+              See my work <ArrowRight size={18} />
+            </a>
+            <a href={profile.resume} download className="btn-ghost">
+              <Download size={18} /> Resume
+            </a>
+          </div>
+
+          <ul className="mt-8 flex items-center gap-2" aria-label="Find me online">
+            {[
+              { href: profile.github, label: 'GitHub', icon: <GithubIcon className="size-[18px]" /> },
+              { href: profile.linkedin, label: 'LinkedIn', icon: <LinkedinIcon className="size-[18px]" /> },
+              { href: `mailto:${profile.email}`, label: 'Email', icon: <Mail size={18} /> },
+            ].map((s) => (
+              <li key={s.label}>
+                <ExternalLink
+                  href={s.href}
+                  label={s.label}
+                  className="grid size-11 place-items-center rounded-full border border-white/10 text-muted transition-colors hover:border-white/30 hover:text-fg"
+                >
+                  {s.icon}
+                </ExternalLink>
               </li>
             ))}
-          </ol>
-          <p className="print" style={{ animationDelay: '1.2s' }}>
-            <span className="text-signal">$</span> <span className="cursor" aria-hidden="true" />
-          </p>
+          </ul>
+        </Reveal>
+
+        <div className="grid grid-cols-2 gap-3">
+          <Reveal className="card grad-border col-span-2 flex items-center gap-4 p-5" delay={100}>
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-violet-500 to-cyan-400 font-display text-lg font-bold text-white">
+              {current.company[0]}
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-medium tracking-wider text-faint uppercase">Currently</p>
+              <p className="mt-0.5 font-medium">
+                {current.role} at {current.company}
+              </p>
+              <p className="text-sm text-muted">
+                Since {current.period.split(' – ')[0]} · {current.place}
+              </p>
+            </div>
+          </Reveal>
+
+          {metrics.map((m, i) => (
+            <Reveal key={m.label} className="card p-5 sm:p-6" delay={180 + i * 80}>
+              <p className="grad-text font-display text-4xl font-semibold tracking-tight sm:text-5xl">{m.value}</p>
+              <p className="mt-2 text-sm text-muted">{m.label}</p>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
+  )
+}
+
+/** Endless strip of technologies. Decorative: the Skills section lists them properly. */
+export function Marquee() {
+  const items = [...new Set(stack.flatMap((g) => g.items))]
+
+  return (
+    <div
+      aria-hidden="true"
+      className="overflow-hidden border-y border-white/[0.06] py-5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]"
+    >
+      <div className="marquee flex w-max">
+        {[...items, ...items].map((t, i) => (
+          <span key={i} className="flex items-center gap-8 pr-8 font-display text-lg whitespace-nowrap text-muted">
+            {t}
+            <span className="size-1.5 rounded-full bg-linear-to-r from-violet-400 to-cyan-300" />
+          </span>
+        ))}
+      </div>
+    </div>
   )
 }
