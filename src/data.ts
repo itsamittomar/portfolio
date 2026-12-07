@@ -41,6 +41,15 @@ export const about = {
   },
 }
 
+/** A company product shown on a job card: what it is (from the company's public pages) and my part in it. */
+export type Highlight = {
+  kind: 'ai' | 'automation'
+  title: string
+  blurb: string
+  mine: string
+  links: { label: string; href: string }[]
+}
+
 export type Job = {
   company: string
   role: string
@@ -49,6 +58,7 @@ export type Job = {
   place: string
   bullets: string[]
   tech: string[]
+  highlights?: Highlight[]
 }
 
 export const jobs: Job[] = [
@@ -69,6 +79,27 @@ export const jobs: Job[] = [
       'Evaluated LLM features with DeepEval, LangChain and vector databases, with automated pipelines that benchmark agent accuracy and reliability.',
     ],
     tech: ['Go', 'WebSocket', 'Webhooks', 'PostgreSQL', 'DeepEval', 'LangChain', 'New Relic MCP', 'Python', 'n8n'],
+    highlights: [
+      {
+        kind: 'ai',
+        title: 'Heymarket AI agents',
+        blurb:
+          'AI agents built into Heymarket’s business messaging. They draft replies from a company’s knowledge base, answer FAQs, book appointments and capture lead details into the CRM.',
+        mine: 'Agents for sentiment analysis, intent detection, automated replies and CRM scheduling, which cut manual support work by 30%, plus the DeepEval pipelines that benchmark their accuracy.',
+        links: [
+          { label: 'Customer service agent', href: 'https://www.heymarket.com/product/ai-customer-service-agent/' },
+          { label: 'Sales agent', href: 'https://www.heymarket.com/product/ai-agent-for-sales/' },
+        ],
+      },
+      {
+        kind: 'automation',
+        title: 'Heymarket Automations',
+        blurb:
+          'Trigger-and-action workflows. Keywords, time delays, missed replies or CRM field changes send texts and emails, assign teammates or enrol contacts in campaigns, and outside systems can trigger them by webhook.',
+        mine: 'Webhook processing for 100K+ events a day, and the Monday.com, n8n, Salesforce, HubSpot and Zapier integrations that connect messaging and automation across 10+ outside systems.',
+        links: [{ label: 'Automations', href: 'https://www.heymarket.com/product/automated-texting/' }],
+      },
+    ],
   },
   {
     company: 'FlexiLoans',

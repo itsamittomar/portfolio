@@ -1,5 +1,6 @@
 import {
   ArrowUpRight,
+  Bot,
   Check,
   ChevronDown,
   Cloud,
@@ -11,10 +12,11 @@ import {
   Mail,
   MapPin,
   Sparkles,
+  Workflow,
   Zap,
 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { about, jobs, profile, projects, stack, type Job } from '../data'
+import { about, jobs, profile, projects, stack, type Highlight, type Job } from '../data'
 import { ProjectArt } from './ProjectArt'
 import { ExternalLink, GithubIcon, LinkedinIcon, Reveal, Section, Starburst } from './ui'
 
@@ -87,6 +89,48 @@ function initials(company: string) {
 
 const jobColors = ['bg-yellow', 'bg-lilac', 'bg-green']
 
+const highlightStyle: Record<Highlight['kind'], { bg: string; icon: ReactNode }> = {
+  ai: { bg: 'bg-pink', icon: <Bot size={22} strokeWidth={2.5} /> },
+  automation: { bg: 'bg-blue', icon: <Workflow size={22} strokeWidth={2.5} /> },
+}
+
+/** Company products I worked on, shown as tiles inside a job card. */
+function Highlights({ company, items }: { company: string; items: Highlight[] }) {
+  return (
+    <div className="mt-8">
+      <p className="font-mono text-xs font-bold tracking-wider uppercase">Featured at {company}</p>
+      <ul className="mt-3 grid gap-5 md:grid-cols-2">
+        {items.map((h) => (
+          <li
+            key={h.title}
+            className={`flex flex-col rounded-xl border-3 border-ink p-5 shadow-[4px_4px_0_var(--color-ink)] ${highlightStyle[h.kind].bg}`}
+          >
+            <div className="flex items-center gap-3">
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg border-2 border-ink bg-paper">
+                {highlightStyle[h.kind].icon}
+              </span>
+              <h4 className="font-display text-xl leading-tight font-extrabold">{h.title}</h4>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed">{h.blurb}</p>
+            <p className="mt-4 rounded-lg border-2 border-ink bg-paper p-3 text-sm leading-relaxed">
+              <span className="font-mono font-bold uppercase">My part:</span> {h.mine}
+            </p>
+            <ul className="mt-auto flex flex-wrap gap-2 pt-4">
+              {h.links.map((l) => (
+                <li key={l.href}>
+                  <ExternalLink href={l.href} className="nb-btn bg-paper px-3 py-1.5 text-sm">
+                    {l.label} <ArrowUpRight size={16} strokeWidth={2.75} />
+                  </ExternalLink>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function JobCard({ job, index }: { job: Job; index: number }) {
   const [expanded, setExpanded] = useState(false)
   const limit = 4
@@ -135,6 +179,8 @@ function JobCard({ job, index }: { job: Job; index: number }) {
               <ChevronDown size={18} strokeWidth={2.75} className={`transition-transform ${expanded ? 'rotate-180' : ''}`} />
             </button>
           )}
+
+          {job.highlights && <Highlights company={job.company} items={job.highlights} />}
 
           <ul className="mt-6 flex flex-wrap gap-2 border-t-2 border-dashed border-ink/25 pt-6" aria-label="Technologies">
             {job.tech.map((t) => (
