@@ -1,6 +1,5 @@
 import {
   ArrowUpRight,
-  Bot,
   Check,
   ChevronDown,
   Cloud,
@@ -12,11 +11,10 @@ import {
   Mail,
   MapPin,
   Sparkles,
-  Workflow,
   Zap,
 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { about, jobs, profile, projects, stack, type Highlight, type Job } from '../data'
+import { about, jobs, profile, sideProjects, stack, workProjects, type Job, type Project } from '../data'
 import { ProjectArt } from './ProjectArt'
 import { ExternalLink, GithubIcon, LinkedinIcon, Reveal, Section, Starburst } from './ui'
 
@@ -89,48 +87,6 @@ function initials(company: string) {
 
 const jobColors = ['bg-yellow', 'bg-lilac', 'bg-green']
 
-const highlightStyle: Record<Highlight['kind'], { bg: string; icon: ReactNode }> = {
-  ai: { bg: 'bg-pink', icon: <Bot size={22} strokeWidth={2.5} /> },
-  automation: { bg: 'bg-blue', icon: <Workflow size={22} strokeWidth={2.5} /> },
-}
-
-/** Company products I worked on, shown as tiles inside a job card. */
-function Highlights({ company, items }: { company: string; items: Highlight[] }) {
-  return (
-    <div className="mt-8">
-      <p className="font-mono text-xs font-bold tracking-wider uppercase">Featured at {company}</p>
-      <ul className="mt-3 grid gap-5 md:grid-cols-2">
-        {items.map((h) => (
-          <li
-            key={h.title}
-            className={`flex flex-col rounded-xl border-3 border-ink p-5 shadow-[4px_4px_0_var(--color-ink)] ${highlightStyle[h.kind].bg}`}
-          >
-            <div className="flex items-center gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg border-2 border-ink bg-paper">
-                {highlightStyle[h.kind].icon}
-              </span>
-              <h4 className="font-display text-xl leading-tight font-extrabold">{h.title}</h4>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed">{h.blurb}</p>
-            <p className="mt-4 rounded-lg border-2 border-ink bg-paper p-3 text-sm leading-relaxed">
-              <span className="font-mono font-bold uppercase">My part:</span> {h.mine}
-            </p>
-            <ul className="mt-auto flex flex-wrap gap-2 pt-4">
-              {h.links.map((l) => (
-                <li key={l.href}>
-                  <ExternalLink href={l.href} className="nb-btn bg-paper px-3 py-1.5 text-sm">
-                    {l.label} <ArrowUpRight size={16} strokeWidth={2.75} />
-                  </ExternalLink>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 function JobCard({ job, index }: { job: Job; index: number }) {
   const [expanded, setExpanded] = useState(false)
   const limit = 4
@@ -179,8 +135,6 @@ function JobCard({ job, index }: { job: Job; index: number }) {
               <ChevronDown size={18} strokeWidth={2.75} className={`transition-transform ${expanded ? 'rotate-180' : ''}`} />
             </button>
           )}
-
-          {job.highlights && <Highlights company={job.company} items={job.highlights} />}
 
           <ul className="mt-6 flex flex-wrap gap-2 border-t-2 border-dashed border-ink/25 pt-6" aria-label="Technologies">
             {job.tech.map((t) => (
@@ -252,45 +206,87 @@ export function Skills() {
   )
 }
 
+function ProjectCard({ p, delay, artClass }: { p: Project; delay: number; artClass?: string }) {
+  return (
+    <li className="flex">
+      <Reveal className="nb-card flex w-full flex-col overflow-hidden" delay={delay}>
+        <ProjectArt name={p.name} className={artClass} />
+        <div className="flex flex-1 flex-col p-6">
+          <div className="flex items-start justify-between gap-3">
+            <h4 className="font-display text-2xl leading-tight font-extrabold">{p.title}</h4>
+            <span className="chip shrink-0 bg-page whitespace-nowrap">{p.date}</span>
+          </div>
+          <p className="mt-3 leading-relaxed text-soft">{p.blurb}</p>
+          {p.mine && (
+            <p className="mt-4 rounded-lg border-2 border-ink bg-yellow p-3 text-sm leading-relaxed">
+              <span className="font-mono font-bold uppercase">My part:</span> {p.mine}
+            </p>
+          )}
+          {p.points && (
+            <ul className="mt-5 space-y-2.5">
+              {p.points.map((pt) => (
+                <li key={pt} className="flex gap-2.5 text-sm font-medium">
+                  <Tick className="bg-green" />
+                  {pt}
+                </li>
+              ))}
+            </ul>
+          )}
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+            {p.tags.map((t) => (
+              <li key={t} className="chip">
+                {t}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto flex flex-wrap gap-3 pt-7">
+            {p.links.map((l) => (
+              <ExternalLink key={l.href} href={l.href} className="nb-btn flex-auto bg-night text-day">
+                {l.href.includes('github.com') && <GithubIcon className="size-5" />}
+                {l.label}
+                <ArrowUpRight size={20} strokeWidth={2.75} />
+              </ExternalLink>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+    </li>
+  )
+}
+
+/** Sub-heading for a group of project cards. */
+function GroupTitle({ children, className }: { children: ReactNode; className: string }) {
+  return (
+    <h3
+      className={`inline-flex rounded-lg border-3 border-ink px-3 py-1 font-mono text-sm font-bold tracking-wide uppercase shadow-[3px_3px_0_var(--color-ink)] ${className}`}
+    >
+      {children}
+    </h3>
+  )
+}
+
 export function Projects() {
   return (
-    <Section id="projects" index="04" eyebrow="Projects" title="Things I've built on my own time.">
-      <ul className="grid gap-7 lg:grid-cols-3">
-        {projects.map((p, i) => (
-          <li key={p.name} className="flex">
-            <Reveal className="nb-card flex w-full flex-col overflow-hidden" delay={i * 90}>
-              <ProjectArt name={p.name} />
-              <div className="flex flex-1 flex-col p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-2xl leading-tight font-extrabold">{p.title}</h3>
-                  <span className="chip shrink-0 bg-page whitespace-nowrap">{p.date}</span>
-                </div>
-                <p className="mt-3 leading-relaxed text-soft">{p.blurb}</p>
-                <ul className="mt-5 space-y-2.5">
-                  {p.points.map((pt) => (
-                    <li key={pt} className="flex gap-2.5 text-sm font-medium">
-                      <Tick className="bg-green" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-                <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
-                  {p.tags.map((t) => (
-                    <li key={t} className="chip">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto pt-7">
-                  <ExternalLink href={p.link.href} className="nb-btn w-full bg-night text-day">
-                    {p.link.label === 'Source' && <GithubIcon className="size-5" />}
-                    {p.link.label}
-                    <ArrowUpRight size={20} strokeWidth={2.75} />
-                  </ExternalLink>
-                </div>
-              </div>
-            </Reveal>
-          </li>
+    <Section
+      id="projects"
+      index="04"
+      eyebrow="Projects"
+      title="Things I've built."
+      intro="Products I work on at Heymarket, and projects I build on my own time."
+    >
+      <GroupTitle className="bg-pink">At Heymarket</GroupTitle>
+      <ul className="mt-6 grid gap-7 md:grid-cols-2">
+        {workProjects.map((p, i) => (
+          <ProjectCard key={p.name} p={p} delay={i * 90} artClass="h-44 md:h-56" />
+        ))}
+      </ul>
+
+      <div className="mt-16">
+        <GroupTitle className="bg-green">On my own time</GroupTitle>
+      </div>
+      <ul className="mt-6 grid gap-7 lg:grid-cols-3">
+        {sideProjects.map((p, i) => (
+          <ProjectCard key={p.name} p={p} delay={i * 90} />
         ))}
       </ul>
     </Section>

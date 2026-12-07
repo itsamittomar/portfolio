@@ -41,15 +41,6 @@ export const about = {
   },
 }
 
-/** A company product shown on a job card: what it is (from the company's public pages) and my part in it. */
-export type Highlight = {
-  kind: 'ai' | 'automation'
-  title: string
-  blurb: string
-  mine: string
-  links: { label: string; href: string }[]
-}
-
 export type Job = {
   company: string
   role: string
@@ -58,7 +49,6 @@ export type Job = {
   place: string
   bullets: string[]
   tech: string[]
-  highlights?: Highlight[]
 }
 
 export const jobs: Job[] = [
@@ -79,27 +69,6 @@ export const jobs: Job[] = [
       'Evaluated LLM features with DeepEval, LangChain and vector databases, with automated pipelines that benchmark agent accuracy and reliability.',
     ],
     tech: ['Go', 'WebSocket', 'Webhooks', 'PostgreSQL', 'DeepEval', 'LangChain', 'New Relic MCP', 'Python', 'n8n'],
-    highlights: [
-      {
-        kind: 'ai',
-        title: 'Heymarket AI agents',
-        blurb:
-          'AI agents built into Heymarket’s business messaging. They draft replies from a company’s knowledge base, answer FAQs, book appointments and capture lead details into the CRM.',
-        mine: 'Agents for sentiment analysis, intent detection, automated replies and CRM scheduling, which cut manual support work by 30%, plus the DeepEval pipelines that benchmark their accuracy.',
-        links: [
-          { label: 'Customer service agent', href: 'https://www.heymarket.com/product/ai-customer-service-agent/' },
-          { label: 'Sales agent', href: 'https://www.heymarket.com/product/ai-agent-for-sales/' },
-        ],
-      },
-      {
-        kind: 'automation',
-        title: 'Heymarket Automations',
-        blurb:
-          'Trigger-and-action workflows. Keywords, time delays, missed replies or CRM field changes send texts and emails, assign teammates or enrol contacts in campaigns, and outside systems can trigger them by webhook.',
-        mine: 'Webhook processing for 100K+ events a day, and the Monday.com, n8n, Salesforce, HubSpot and Zapier integrations that connect messaging and automation across 10+ outside systems.',
-        links: [{ label: 'Automations', href: 'https://www.heymarket.com/product/automated-texting/' }],
-      },
-    ],
   },
   {
     company: 'FlexiLoans',
@@ -138,7 +107,48 @@ export const stack = [
   { label: 'AI and GenAI', items: ['AI agents', 'RAG', 'LangChain', 'DeepEval', 'MCP', 'Vector databases', 'Claude Code', 'Codex'] },
 ]
 
-export const projects = [
+/**
+ * A project card. Work products describe the product from the company's public pages and state
+ * my part in it (`mine`); side projects list their features (`points`).
+ */
+export type Project = {
+  name: string
+  title: string
+  date: string
+  blurb: string
+  mine?: string
+  points?: string[]
+  tags: string[]
+  links: { label: string; href: string }[]
+}
+
+export const workProjects: Project[] = [
+  {
+    name: 'heymarket-ai-agents',
+    title: 'Heymarket AI agents',
+    date: '2025 – now',
+    blurb:
+      'AI agents built into Heymarket’s business messaging. They draft replies from a company’s knowledge base, answer FAQs, book appointments and capture lead details into the CRM.',
+    mine: 'Agents for sentiment analysis, intent detection, automated replies and CRM scheduling, which cut manual support work by 30%, plus the DeepEval pipelines that benchmark their accuracy.',
+    tags: ['AI agents', 'LLMs', 'DeepEval', 'LangChain', 'Vector databases'],
+    links: [
+      { label: 'Customer service agent', href: 'https://www.heymarket.com/product/ai-customer-service-agent/' },
+      { label: 'Sales agent', href: 'https://www.heymarket.com/product/ai-agent-for-sales/' },
+    ],
+  },
+  {
+    name: 'heymarket-automations',
+    title: 'Heymarket Automations',
+    date: '2025 – now',
+    blurb:
+      'Trigger-and-action workflows. Keywords, time delays, missed replies or CRM field changes send texts and emails, assign teammates or enrol contacts in campaigns, and outside systems can trigger them by webhook.',
+    mine: 'Webhook processing for 100K+ events a day, and the Monday.com, n8n, Salesforce, HubSpot and Zapier integrations that connect messaging and automation across 10+ outside systems.',
+    tags: ['Webhooks', 'Monday.com', 'n8n', 'Salesforce', 'HubSpot', 'Zapier'],
+    links: [{ label: 'Automations', href: 'https://www.heymarket.com/product/automated-texting/' }],
+  },
+]
+
+export const sideProjects: Project[] = [
   {
     name: 'diagramly',
     title: 'Diagramly',
@@ -151,7 +161,7 @@ export const projects = [
       'Document Q&A with vector search and an LLM',
     ],
     tags: ['AI/LLM', 'RAG', 'Mermaid.js', 'Vector search', 'Full-stack'],
-    link: { label: 'Live demo', href: 'https://diagramly.in' },
+    links: [{ label: 'Live demo', href: 'https://diagramly.in' }],
   },
   {
     name: 'network-traffic-analyser',
@@ -166,7 +176,7 @@ export const projects = [
       'Top talkers and protocol distribution',
     ],
     tags: ['Go', 'Network programming', 'Real-time analytics'],
-    link: { label: 'Source', href: 'https://github.com/itsamittomar/Network-Traffic-Analyser' },
+    links: [{ label: 'Source', href: 'https://github.com/itsamittomar/Network-Traffic-Analyser' }],
   },
   {
     name: 'notesense',
@@ -181,6 +191,6 @@ export const projects = [
       'Mind maps, Kanban and smart tagging',
     ],
     tags: ['React', 'AI integration', 'Framer Motion', 'DnD'],
-    link: { label: 'Source', href: 'https://github.com/itsamittomar/NoteSense' },
+    links: [{ label: 'Source', href: 'https://github.com/itsamittomar/NoteSense' }],
   },
 ]

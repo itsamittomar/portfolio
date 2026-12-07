@@ -99,17 +99,86 @@ function Board() {
   )
 }
 
+/** Customer message, what the agent reads from it, and the agent's reply. */
+function AgentChat() {
+  const text = { fontFamily: MONO, fontSize: 11.5, fontWeight: 700, fill: INK }
+  return (
+    <svg viewBox="0 0 400 180" className="h-full w-full" aria-hidden="true">
+      <Box x={22} y={16} w={240} h={36} r={10} />
+      <text x={36} y={38.5} {...text}>
+        Can I move my visit to Friday?
+      </text>
+
+      <Box x={22} y={64} w={150} h={22} r={6} fill="#ffd43b" />
+      <text x={97} y={79} textAnchor="middle" {...text} fontSize={10.5}>
+        intent: reschedule
+      </text>
+      <Box x={182} y={64} w={118} h={22} r={6} fill="#5fe3a6" />
+      <text x={241} y={79} textAnchor="middle" {...text} fontSize={10.5}>
+        mood: positive
+      </text>
+
+      {/* the agent */}
+      <line x1="122" y1="100" x2="122" y2="93" stroke={INK} strokeWidth="2.5" />
+      <circle cx="122" cy="90" r="3.5" fill={INK} />
+      <Box x={104} y={100} w={36} h={36} r={8} fill="#ff8ac4" />
+      <circle cx="115" cy="114" r="3" fill={INK} />
+      <circle cx="129" cy="114" r="3" fill={INK} />
+      <path d="M115 124 Q122 129 129 124" stroke={INK} strokeWidth="2.5" fill="none" strokeLinecap="round" />
+
+      <Box x={150} y={100} w={228} h={36} r={10} />
+      <text x={164} y={122.5} {...text}>
+        Done! Friday, 3 PM is booked.
+      </text>
+    </svg>
+  )
+}
+
+/** Trigger, delay, then two actions. */
+function Flow() {
+  const nodes = [
+    { x: 16, y: 70, w: 96, label: 'Webhook', fill: '#ffd43b' },
+    { x: 142, y: 70, w: 96, label: 'Wait 1h', fill: '#fff' },
+    { x: 274, y: 24, w: 110, label: 'Send text', fill: '#5fe3a6' },
+    { x: 274, y: 116, w: 110, label: 'Assign rep', fill: '#ff8ac4' },
+  ]
+  return (
+    <svg viewBox="0 0 400 180" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <marker id="au-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0 0L10 5L0 10z" fill={INK} />
+        </marker>
+      </defs>
+      <g stroke={INK} strokeWidth="2.5" fill="none" markerEnd="url(#au-arrow)">
+        <path d="M112 90 H138" />
+        <path d="M238 90 H254 V44 H270" />
+        <path d="M238 90 H254 V136 H270" />
+      </g>
+      {nodes.map((n) => (
+        <g key={n.label}>
+          <Box x={n.x} y={n.y} w={n.w} h={40} fill={n.fill} />
+          <text x={n.x + n.w / 2} y={n.y + 25} textAnchor="middle" fontSize="12" fontWeight="700" fill={INK} fontFamily={MONO}>
+            {n.label}
+          </text>
+        </g>
+      ))}
+    </svg>
+  )
+}
+
 const art: Record<string, { bg: string; Art: () => React.JSX.Element }> = {
+  'heymarket-ai-agents': { bg: 'bg-lilac', Art: AgentChat },
+  'heymarket-automations': { bg: 'bg-orange', Art: Flow },
   diagramly: { bg: 'bg-yellow', Art: Diagram },
   'network-traffic-analyser': { bg: 'bg-blue', Art: Traffic },
   notesense: { bg: 'bg-pink', Art: Board },
 }
 
-export function ProjectArt({ name }: { name: string }) {
+export function ProjectArt({ name, className = 'h-44' }: { name: string; className?: string }) {
   const entry = art[name] ?? art.diagramly
   const { Art } = entry
   return (
-    <div className={`relative h-44 overflow-hidden border-b-3 border-ink ${entry.bg}`}>
+    <div className={`relative overflow-hidden border-b-3 border-ink ${className} ${entry.bg}`}>
       <div className="grid-paper absolute inset-0 opacity-70" />
       <div className="absolute inset-0 p-3">
         <Art />
